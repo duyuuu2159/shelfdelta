@@ -1,0 +1,19 @@
+name: ShelfDelta checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '${{ matrix.node }}'}
+      - run: npm test
+      - run: npm run portable
+      - run: node tools/shelf.cjs compare examples/before.json examples/after.json --metric growth --format svg -o growth.svg
+      - run: npm pack --dry-run

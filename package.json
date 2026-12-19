@@ -1,0 +1,16 @@
+{
+  "name": "shelfdelta",
+  "version": "1.0.0",
+  "description": "Explore local folder size and attribute growth and shrinkage to paths. No uploads, no automatic cleanup.",
+  "license": "MIT",
+  "main": "src/core.js",
+  "bin": { "shelfdelta": "tools/shelf.cjs" },
+  "files": ["src", "index.html", "tools", "examples", "tests", "docs", "README.zh-CN.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test --test-reporter=tap tests/core.test.cjs tests/cli.test.cjs",
+    "portable": "node tools/inline.cjs dist/shelfdelta.html",
+    "browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["treemap", "disk-usage", "offline", "snapshot", "storage"]
+}

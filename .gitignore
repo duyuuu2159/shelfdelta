@@ -1,0 +1,8 @@
+node_modules/
+.qa/
+dist/
+*.tgz
+*.log
+.DS_Store
+*.local.json
+private/

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9f6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23186057'/%3E%3Cpath d='M8 8H18V32H8ZM22 8H32V18H22ZM22 22H32V32H22Z' fill='white'/%3E%3C/svg%3E">
+<title>ShelfDelta</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10H22"/></symbol>
+    <symbol id="import" viewBox="0 0 24 24"><path d="M4 11V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 21l10-10m-8 0h8v8"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 8.8a2.5 2.5 0 0 1 5 .2c0 2.5-2.5 2-2.5 4m0 3h.01"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4v16"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M5 5 19 19H7m12 0V7"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M4 5 12 2 20 5V11Q20 18 12 22Q4 18 4 11ZM8 12l3 3 5-6"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="16" height="32" y="2" rx="3" fill="#186057"/>
+      <rect width="16" height="13" x="19" y="2" rx="3" fill="#ed905a"/>
+      <rect width="16" height="16" x="19" y="18" rx="3" fill="#80b699"/>
+    </svg>ShelfDelta
+  </div>
+  <div class="tools">
+    <button id="lang" class="bare">中文</button>
+    <button id="guide" class="bare" data-tip="guide"><svg class="i"><use href="#question"/></svg></button>
+    <span class="divider"></span>
+    <button id="load"><svg class="i"><use href="#import"/></svg><span data-t="open"></span></button>
+    <button id="export"><svg class="i"><use href="#save"/></svg><span data-t="export"></span></button>
+    <button id="scan" class="primary"><svg class="i"><use href="#folder"/></svg><span data-t="scan"></span></button>
+  </div>
+</header>
+<main>
+  <section class="top">
+    <div class="identity">
+      <div class="subline"><span data-t="sub"></span><button type="button" class="tag" id="sample" data-t="sample"></button></div>
+      <h1 id="heading"></h1>
+      <div class="sources"><button id="baseline"></button><button class="swap" id="reverse" data-tip="swap"><svg class="i"><use href="#swap"/></svg></button><button id="current"></button></div>
+    </div>
+    <div id="figures" class="figures">
+      <div class="total"><span data-t="total"></span><strong id="size"></strong><small id="count"></small></div>
+      <div id="deltaBlock"><span data-t="net"></span><strong id="delta"></strong><small id="changeCount"></small></div>
+      <div class="change" id="changeBlock">
+        <span><svg class="i"><use href="#up"/></svg><span data-t="growth"></span><b id="grew"></b></span>
+        <span><svg class="i"><use href="#down"/></svg><span data-t="released"></span><b id="shrank"></b></span>
+      </div>
+    </div>
+  </section>
+  <section class="workspace">
+    <div class="left">
+      <div class="bar">
+        <nav id="path" aria-label="Path"></nav>
+        <div class="modes" role="group">
+          <button data-mode="size" data-t="size"></button><button data-mode="growth" data-t="growth"></button><button data-mode="released" data-t="released"></button>
+        </div>
+      </div>
+      <div id="map"></div>
+      <p class="status" id="scope" aria-live="polite"></p>
+    </div>
+    <aside>
+      <div class="bar"><h2 id="listTitle" data-t="items"></h2><label class="query"><svg class="i"><use href="#search"/></svg><input type="search" id="find" maxlength="256" autocomplete="off"></label></div>
+      <section class="listing">
+        <div class="th"><span id="listName"></span><span id="sort"></span><span id="netName" data-t="net"></span></div>
+        <div id="list"></div>
+      </section>
+      <div class="pager"><button class="bare" id="prev" data-tip="prev"><svg class="i back"><use href="#arrow"/></svg></button><span id="position"></span><button class="bare" id="next" data-tip="next"><svg class="i"><use href="#arrow"/></svg></button></div>
+    </aside>
+  </section>
+  <footer><span><svg class="i"><use href="#shield"/></svg><span data-t="local"></span></span><button id="restore" data-t="restore"></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+  <section class="modalTop"><h2 id="title"></h2><button type="button" id="dismiss" class="bare" data-tip="close" autofocus><svg class="i"><use href="#close"/></svg></button></section>
+  <div id="body"></div>
+</dialog>
+<input hidden type="file" webkitdirectory multiple id="directory">
+<input hidden type="file" accept=".json,application/json" id="json">
+<script src="src/core.js"></script>
+<script src="src/map.js"></script>
+<script src="src/sample.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
