@@ -63,6 +63,16 @@ async function main() {
     await click('#lang');
     assert.equal(await read('#count'),'220 files');
     await shot('desktop');
+    await page.reload();
+    assert.equal(await page.title(),'ShelfDelta · Storage overview');
+    assert.equal(await read('#count'),'220 files');
+    await click('#lang');
+    assert.equal(await read('#count'),'220 个文件');
+    await page.reload();
+    assert.equal(await page.title(),'ShelfDelta · 目录概览');
+    assert.equal(await read('#count'),'220 个文件');
+    checks.push('Explicit language choice survives reload without saving project data');
+    await click('#lang');
     await click('#guide');
     assert.match(await read('#body'),/never deletes/);
     await page.keyboard.press('Escape');

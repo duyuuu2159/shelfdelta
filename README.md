@@ -6,9 +6,11 @@
 
 ![ShelfDelta’s interactive treemap and file breakdown for the fictional Island Cut edit](docs/desktop.png)
 
+**Language links.** Open `shelfdelta.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Try it without scanning anything
 
-Open [index.html](index.html) in a modern browser with `src/` beside it. No installation, server or network connection is needed. Switch between English and 简体中文 in the header.
+Open [index.html](index.html) in a modern browser with `src/` beside it. No installation, server or network connection is needed. The interface follows your browser language; use the header to switch between English and 简体中文. Your explicit choice is remembered locally after reload. Only that display preference is stored—the snapshots and project data remain in page memory unless you export them.
 
 The opening view uses **Island Cut**, a fictional film project. **Size** shows that `Footage` is largest at 12 GiB. Choose **Growth** and `Render cache` leads instead. Open that folder, then switch between **Growth** and **Shrinkage**: `Sequence 02` added 5.75 GiB while `Sequence 01` lost 1 GiB. A net change of +4.75 GiB hides that distinction.
 

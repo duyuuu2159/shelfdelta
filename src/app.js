@@ -4,7 +4,21 @@
   const S = window.ShelfDelta, V = window.ShelfView;
   const $ = id => document.getElementById(id);
   const all = sel => document.querySelectorAll(sel);
-  let zh = navigator.language.toLowerCase().startsWith('zh');
+  const languageKey = 'shelfdelta.language';
+  function preferredChinese() {
+    try {
+      const saved = localStorage.getItem(languageKey);
+      if (saved === 'zh') return true;
+      if (saved === 'en') return false;
+    } catch (_) {
+      // File URLs, private browsing and storage policies may disable local storage.
+    }
+    return navigator.language.toLowerCase().startsWith('zh');
+  }
+  const linkedLocale = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  const linkedLanguage = ['zh', 'zh-cn', 'zh-hans'].includes(linkedLocale) ? 'zh'
+    : linkedLocale === 'en' ? 'en' : null;
+  let zh = linkedLanguage ? linkedLanguage === 'zh' : preferredChinese();
   const tr = (en, cn) => zh ? cn : en;
   const words = {
     open:['Import','导入'], export:['Export','导出'], scan:['Open folder','选择目录'],
@@ -243,7 +257,12 @@
   $('prev').onclick = () => {page--;table();};
   $('next').onclick = () => {page++;table();};
   all('[data-mode]').forEach(b=>b.onclick=()=>{metric=b.dataset.mode;group=null;refresh();});
-  $('lang').onclick=()=>{zh=!zh;translate();refresh();};
+  $('lang').onclick=()=>{
+    zh=!zh;
+    try { localStorage.setItem(languageKey,zh?'zh':'en'); } catch (_) {}
+    translate();
+    refresh();
+  };
   $('reverse').onclick=()=>install(S.project(p.after,p.before),sample);
   $('restore').onclick=()=>{
     if (sample) return install(window.shelfSample(),true);
