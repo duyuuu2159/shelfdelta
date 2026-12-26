@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/shelfdelta/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # ShelfDelta
 
 [English](README.md) · [示例快照](examples/) · [MIT 许可](LICENSE)
